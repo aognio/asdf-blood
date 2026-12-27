@@ -103,6 +103,7 @@ independent of asdf. With this plugin, install new compilers with
 - Website: <https://blood-lang.org>
 - Upstream repository: <https://github.com/anomalyco/blood>
 - Releases: <https://github.com/anomalyco/blood/releases>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 ## Development
 
@@ -118,4 +119,6 @@ make install  # add this checkout to the local asdf
 
 ## License
 
-MIT
+MIT License - Copyright (c) 2026 Antonio Ognio
+
+Made with ❤️ from 🇵🇪. El Perú es clave 🔑.
