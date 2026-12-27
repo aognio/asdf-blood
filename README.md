@@ -104,6 +104,18 @@ independent of asdf. With this plugin, install new compilers with
 - Upstream repository: <https://github.com/anomalyco/blood>
 - Releases: <https://github.com/anomalyco/blood/releases>
 
+## Development
+
+```sh
+make help     # list the targets
+make syntax   # bash -n over every script
+make lint     # shellcheck over every script
+make test     # asdf plugin test blood . "blood --version"
+make install  # add this checkout to the local asdf
+```
+
+`make test` installs a toolchain, so it downloads about 140 MB.
+
 ## License
 
 MIT
