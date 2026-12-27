@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# List every released Blood version, oldest first.
+set -euo pipefail
+
+. "$(dirname "$0")/../lib/utils.bash"
+
+asdf_blood_sorted_versions | tr '\n' ' ' | sed 's/[[:space:]]*$//'
+printf '\n'

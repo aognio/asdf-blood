@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Links for the Blood project, one per line.
+printf 'Git Repository: https://github.com/anomalyco/blood\n'
+printf 'Website: https://blood-lang.org\n'
+printf 'Documentation: https://github.com/anomalyco/blood/blob/HEAD/README.md\n'
+printf 'Guide: https://github.com/anomalyco/blood/blob/HEAD/docs/guide/README.md\n'
+printf 'Releases: https://github.com/anomalyco/blood/releases\n'
+printf 'Editor setup: https://github.com/anomalyco/blood/blob/HEAD/editors/README.md\n'

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Blood has no legacy version file convention upstream. This plugin adds
+# .blood-version so a project can pin the compiler the way asdf pins tools.
+printf '.blood-version\n'

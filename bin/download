@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Download a Blood release archive and unpack it into ASDF_DOWNLOAD_PATH.
+#
+# The archive is verified against the SHA256SUMS.txt published with the same
+# release before a single byte is unpacked.
+set -euo pipefail
+
+. "$(dirname "$0")/../lib/utils.bash"
+
+version="${ASDF_INSTALL_VERSION#v}"
+
+if [ "${ASDF_INSTALL_TYPE:-version}" = "ref" ] && ! printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  printf 'ERROR: Blood only ships prebuilt releases, so a git ref cannot be installed.\n' >&2
+  printf '       Install a released version instead, for example: asdf install blood latest\n' >&2
+  exit 1
+fi
+
+if ! printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  printf 'ERROR: %s is not a Blood version (expected X.Y.Z)\n' "$version" >&2
+  exit 1
+fi
+
+if ! platform="$(asdf_blood_platform)"; then
+  printf 'ERROR: Blood has no prebuilt toolchain for this platform (%s %s)\n' "$(uname -s)" "$(uname -m)" >&2
+  printf '       Upstream publishes macos-arm64, linux-x86_64 and linux-arm64 archives.\n' >&2
+  exit 1
+fi
+
+archive="$(asdf_blood_archive_name "$version" "$platform")"
+release_url="$(asdf_blood_release_url "$version")"
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+printf 'Downloading Blood %s (%s)\n' "$version" "$platform"
+asdf_blood_curl -o "$work/$archive" "$release_url/$archive"
+asdf_blood_curl -o "$work/SHA256SUMS.txt" "$release_url/SHA256SUMS.txt"
+
+expected="$(awk -v want="$archive" '{name = $2; sub(/^\*/, "", name); if (name == want) print $1}' "$work/SHA256SUMS.txt" | head -n 1)"
+
+if [ -z "$expected" ]; then
+  printf 'ERROR: SHA256SUMS.txt for Blood %s has no entry for %s\n' "$version" "$archive" >&2
+  exit 1
+fi
+
+actual="$(asdf_blood_sha256 "$work/$archive")"
+
+if [ "$actual" != "$expected" ]; then
+  printf 'ERROR: SHA-256 mismatch for %s\n' "$archive" >&2
+  printf '  expected: %s\n' "$expected" >&2
+  printf '  actual:   %s\n' "$actual" >&2
+  exit 1
+fi
+
+printf 'Verified SHA-256 %s\n' "$actual"
+
+# Unpack into a staging directory first, so a failure leaves
+# ASDF_DOWNLOAD_PATH empty.
+stage="$work/stage"
+mkdir -p "$stage"
+
+case "$archive" in
+  *.zip)
+    if ! command -v unzip >/dev/null 2>&1; then
+      printf 'ERROR: unzip is required to unpack %s\n' "$archive" >&2
+      exit 1
+    fi
+    unzip -q "$work/$archive" -d "$stage"
+    ;;
+  *)
+    tar -xzf "$work/$archive" -C "$stage"
+    ;;
+esac
+
+if [ ! -f "$stage/blood" ]; then
+  printf 'ERROR: %s does not contain a blood executable\n' "$archive" >&2
+  exit 1
+fi
+
+for entry in "$stage"/* "$stage"/.[!.]*; do
+  [ -e "$entry" ] || continue
+  mv "$entry" "$ASDF_DOWNLOAD_PATH/"
+done

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Install the unpacked Blood toolchain into ASDF_INSTALL_PATH.
+#
+# Layout:
+#   $ASDF_INSTALL_PATH/bin/blood          the compiler
+#   $ASDF_INSTALL_PATH/bin/blood-dev      the development compiler
+#   $ASDF_INSTALL_PATH/bin/std-store/     the sealed standard library
+#   $ASDF_INSTALL_PATH/share/             migration notes and the agent skill
+#
+# The compiler mounts the sealed standard library from the `std-store` folder
+# beside its own executable, so the store has to sit next to `blood` inside
+# `bin/`. Nothing else in the tree depends on the location.
+set -euo pipefail
+
+. "$(dirname "$0")/../lib/utils.bash"
+
+download_path="${ASDF_DOWNLOAD_PATH:-$PWD}"
+install_path="$ASDF_INSTALL_PATH"
+
+if [ ! -f "$download_path/blood" ]; then
+  printf 'ERROR: no Blood toolchain found in %s\n' "$download_path" >&2
+  exit 1
+fi
+
+mkdir -p "$install_path/bin"
+
+mv "$download_path/blood" "$install_path/bin/blood"
+chmod +x "$install_path/bin/blood"
+
+if [ -f "$download_path/blood-dev" ]; then
+  mv "$download_path/blood-dev" "$install_path/bin/blood-dev"
+  chmod +x "$install_path/bin/blood-dev"
+fi
+
+if [ -d "$download_path/std-store" ]; then
+  mv "$download_path/std-store" "$install_path/bin/std-store"
+else
+  printf 'ERROR: the Blood archive has no std-store directory\n' >&2
+  exit 1
+fi
+
+for extra in share LICENSE README.md THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt; do
+  if [ -e "$download_path/$extra" ]; then
+    mv "$download_path/$extra" "$install_path/"
+  fi
+done
+
+# Smoke test: the staged compiler has to start and report its version.
+version_line="$("$install_path/bin/blood" --version)"
+
+case "$version_line" in
+  blood\ *) ;;
+  *)
+    printf 'ERROR: unexpected output from blood --version: %s\n' "$version_line" >&2
+    exit 1
+    ;;
+esac
+
+printf 'Installed %s\n' "$version_line"

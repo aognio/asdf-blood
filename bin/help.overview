@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Blood is a memory-safe, garbage-collector-free systems language that compiles
+# to native code and WebAssembly. It has typed effects, built-in property and
+# model based testing, refinement types, ownership checking without lifetime
+# annotations, and compile-time code generation through @derive.
+#
+# The plugin installs the official prebuilt toolchains published on GitHub.
+# Every archive is checked against the SHA256SUMS.txt file of its release
+# before it is unpacked.
+printf 'Blood, a stupidly fast language for building anything.\n'
+printf '\n'
+printf 'This plugin installs the official prebuilt Blood toolchains for\n'
+printf 'macOS arm64, Linux x86-64 and Linux arm64. The compiler needs Clang 16\n'
+printf 'or newer to link native programs, and wasm-ld to build WebAssembly.\n'

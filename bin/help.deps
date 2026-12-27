@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Dependencies of the Blood toolchain, one per line.
+printf 'git\n'
+printf 'curl\n'
+printf 'tar\n'
+printf 'sha256sum (shasum -a 256 on macOS)\n'
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*) printf 'unzip\n' ;;
+esac
+printf 'clang 16 or newer and lld, to link native programs\n'
+printf 'wasm-ld, to build WebAssembly targets\n'

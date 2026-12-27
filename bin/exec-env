@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Environment for the blood shims.
+#
+# Blood switches to another compiler when a project pins one with the
+# `toolchain:` key of package.blood or workspace.blood. asdf already picks the
+# toolchain, so set ASDF_BLOOD_TOOLCHAIN=local to keep Blood from downloading
+# and running a pinned toolchain instead of the asdf selected one.
+if [ -n "${ASDF_BLOOD_TOOLCHAIN:-}" ]; then
+  export BLOOD_TOOLCHAIN="$ASDF_BLOOD_TOOLCHAIN"
+fi
