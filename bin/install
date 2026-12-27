@@ -12,6 +12,7 @@
 # `bin/`. Nothing else in the tree depends on the location.
 set -euo pipefail
 
+# shellcheck source=../lib/utils.bash
 . "$(dirname "$0")/../lib/utils.bash"
 
 download_path="${ASDF_DOWNLOAD_PATH:-$PWD}"

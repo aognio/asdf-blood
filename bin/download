@@ -5,6 +5,7 @@
 # release before a single byte is unpacked.
 set -euo pipefail
 
+# shellcheck source=../lib/utils.bash
 . "$(dirname "$0")/../lib/utils.bash"
 
 version="${ASDF_INSTALL_VERSION#v}"

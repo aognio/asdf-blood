@@ -2,6 +2,7 @@
 # List every released Blood version, oldest first.
 set -euo pipefail
 
+# shellcheck source=../lib/utils.bash
 . "$(dirname "$0")/../lib/utils.bash"
 
 asdf_blood_sorted_versions | tr '\n' ' ' | sed 's/[[:space:]]*$//'

@@ -7,7 +7,6 @@
 # Upstream release repository. Override with ASDF_BLOOD_REPO for a fork that
 # publishes releases in the same layout (owner/name).
 asdf_blood_repo="${ASDF_BLOOD_REPO:-anomalyco/blood}"
-asdf_blood_repo_url="https://github.com/${asdf_blood_repo}"
 
 # Release platform slug. It matches the archive names published upstream:
 #   blood-<version>-<platform>.tar.gz

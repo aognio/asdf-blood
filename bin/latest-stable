@@ -5,6 +5,7 @@
 # newest 0.0.x release.
 set -euo pipefail
 
+# shellcheck source=../lib/utils.bash
 . "$(dirname "$0")/../lib/utils.bash"
 
 query="${1:-}"
