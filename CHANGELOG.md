@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [0.1.1] - 2026-12-29
+
+### Added
+
+- GitHub Actions smoke tests that install the latest Blood release through asdf
+  and check the `blood` shim on Linux x86-64 and macOS arm64.
+
+### Fixed
+
+- The installation example now uses the published plugin URL.
+
 ## [0.1.0] - 2026-12-27
 
 First release of the plugin.
@@ -41,5 +52,6 @@ First release of the plugin.
 - `README.md`: the installation, the toolchain layout, the two Blood specific
   constraints and the development workflow.
 
-[Unreleased]: https://github.com/<owner>/asdf-blood/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/<owner>/asdf-blood/releases/tag/v0.1.0
+[Unreleased]: https://github.com/aognio/asdf-blood/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/aognio/asdf-blood/releases/tag/v0.1.1
+[0.1.0]: https://github.com/aognio/asdf-blood/commit/aa4e875b6d55a6dad0f9b1e1eebb1038a05f7a76
