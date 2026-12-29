@@ -1,0 +1,35 @@
+name: Plugin smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: asdf-vm/actions/setup@v4
+      - name: Install and run the latest Blood release
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ASDF_DATA_DIR="$RUNNER_TEMP/asdf-blood"
+          mkdir -p "$ASDF_DATA_DIR"
+          asdf plugin add blood "$GITHUB_WORKSPACE"
+          version="$(asdf latest blood)"
+          asdf install blood "$version"
+          asdf set blood "$version"
+          output="$("$ASDF_DATA_DIR/shims/blood" --version)"
+          printf '%s\n' "$output"
+          [[ "$output" == "blood $version" || "$output" == "blood $version "* ]]

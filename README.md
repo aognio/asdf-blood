@@ -25,7 +25,7 @@ plugin.
 ## Install
 
 ```sh
-asdf plugin add blood https://github.com/<owner>/asdf-blood
+asdf plugin add blood https://github.com/aognio/asdf-blood.git
 # or, from a local checkout:
 asdf plugin add blood /path/to/asdf-blood
 
